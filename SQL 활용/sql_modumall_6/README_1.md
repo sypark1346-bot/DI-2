@@ -17,14 +17,53 @@
 | `schema.sql` | 원천 테이블 5개 생성 및 샘플 데이터 입력 |
 | `marts.sql` | `customer_mart`, `daily_sales`, `product_mart` 생성 |
 | `analysis.sql` | 비즈니스 질문 5개의 쿼리와 결과 해석 |
-| `er_diagram.mermaid` | 테이블 관계도 (Mermaid 원본) |
-| `er_diagram.png` | 테이블 관계도 (이미지) |
+| `er_diagram.mermaid` | 테이블 관계도 |
 
 실행 순서는 `schema.sql` → `marts.sql` → `analysis.sql`이다.
 
 ## 3. 데이터 구조
 
-![ER 다이어그램](er_diagram.png)
+```mermaid
+erDiagram
+    customers ||--o{ orders : "1:N 주문한다"
+    orders ||--o{ order_items : "1:N 포함한다"
+    products ||--o{ order_items : "1:N 판매된다"
+    customers ||--o{ events : "1:N 행동한다"
+
+    customers {
+        STRING customer_id PK
+        STRING name
+        STRING country
+        DATE signup_date
+        STRING grade
+    }
+    orders {
+        STRING order_id PK
+        STRING customer_id FK
+        DATE order_date
+        STRING status
+        DECIMAL amount
+    }
+    order_items {
+        STRING order_id FK
+        STRING product_id FK
+        INT64 quantity
+        DECIMAL unit_price
+    }
+    products {
+        STRING product_id PK
+        STRING product_name
+        STRING category
+        DECIMAL price
+    }
+    events {
+        INT64 event_id PK
+        STRING customer_id FK
+        STRING event_type
+        STRING page
+        TIMESTAMP event_at
+    }
+```
 
 ```
 customers (customer_id PK)
