@@ -1,0 +1,39 @@
+erDiagram
+    customers ||--o{ orders : "1:N 주문한다"
+    orders ||--o{ order_items : "1:N 포함한다"
+    products ||--o{ order_items : "1:N 판매된다"
+    customers ||--o{ events : "1:N 행동한다"
+
+    customers {
+        STRING customer_id PK
+        STRING name
+        STRING country
+        DATE signup_date
+        STRING grade
+    }
+    orders {
+        STRING order_id PK
+        STRING customer_id FK
+        DATE order_date
+        STRING status
+        DECIMAL amount
+    }
+    order_items {
+        STRING order_id FK
+        STRING product_id FK
+        INT64 quantity
+        DECIMAL unit_price
+    }
+    products {
+        STRING product_id PK
+        STRING product_name
+        STRING category
+        DECIMAL price
+    }
+    events {
+        INT64 event_id PK
+        STRING customer_id FK
+        STRING event_type
+        STRING page
+        TIMESTAMP event_at
+    }
